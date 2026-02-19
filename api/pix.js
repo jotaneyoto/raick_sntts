@@ -18,12 +18,12 @@ export default async function handler(req, res) {
     if (action === 'create' || !action) {
         const { amount, buyerName } = req.body;
         
-        // 🔴 PRODUTO FIXO SOLICITADO 🔴
+        // 🔴 AQUI ESTAVA O ERRO: FALTAVAM AS ASPAS 🔴
         const PRODUTO_ID = "b8796vs1h"; 
 
         const bodyCreate = {
             action: "create",
-            product_id: b8796vs1h, 
+            product_id: PRODUTO_ID, 
             amount: Number(amount),
             customer: { name: buyerName || "Cliente" }
         };
@@ -73,7 +73,7 @@ export default async function handler(req, res) {
             
             // Gera números aleatórios únicos (000000 - 999999)
             // Lógica de segurança para não travar se pedir números demais
-            const maxTentativas = total * 2; 
+            const maxTentativas = total * 3; 
             let tentativas = 0;
 
             while(numeros.size < total && tentativas < maxTentativas) {
