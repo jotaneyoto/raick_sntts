@@ -18,12 +18,12 @@ export default async function handler(req, res) {
     if (action === 'create' || !action) {
         const { amount, buyerName } = req.body;
         
-        // 🔴 AQUI ESTAVA O ERRO: FALTAVAM AS ASPAS 🔴
+        // 🔴 CORREÇÃO: O ID PRECISA ESTAR ENTRE ASPAS 🔴
         const PRODUTO_ID = "b8796vs1h"; 
 
         const bodyCreate = {
             action: "create",
-            product_id: "b8796vs1h", 
+            product_id: PRODUTO_ID, 
             amount: Number(amount),
             customer: { name: buyerName || "Cliente" }
         };
@@ -37,10 +37,8 @@ export default async function handler(req, res) {
         const json = await response.json();
         const data = json.data || {};
         
-        // Extrai os dados importantes
         const code = data.qr_code || data.pix_code || json.qr_code;
         const img = data.qr_image_url || data.qrcode_image || json.qr_image_url;
-        // O ID do pagamento é CRUCIAL para verificar se caiu depois
         const pid = data.payment_id || json.payment_id || data.id;
 
         if (code) {
@@ -71,12 +69,12 @@ export default async function handler(req, res) {
             const numeros = new Set();
             const total = parseInt(qtde_numeros) || 1;
             
-            // Gera números aleatórios únicos (000000 - 999999)
-            // Lógica de segurança para não travar se pedir números demais
+            // Lógica para evitar loop infinito se pedir muitos números
             const maxTentativas = total * 3; 
             let tentativas = 0;
 
             while(numeros.size < total && tentativas < maxTentativas) {
+                // Gera de 000000 a 999999
                 const num = Math.floor(Math.random() * 1000000).toString().padStart(6, '0');
                 numeros.add(num);
                 tentativas++;
@@ -94,7 +92,6 @@ export default async function handler(req, res) {
 
   } catch (error) {
     console.error("Erro Backend:", error);
-    return res.status(500).json({ error: "Erro interno", msg: error.message });
+    return res.status(500).json({ error: "Justino_k1ng", msg: error.message });
   }
 }
-
